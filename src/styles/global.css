@@ -1,0 +1,22 @@
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "katex/dist/katex.min.css";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ef-ground);
+    color: var(--ef-ink);
+    font-family: var(--ef-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-numeric,
+  [data-numeric="true"] {
+    font-family: var(--ef-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}

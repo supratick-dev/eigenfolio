@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="day"] {
+  --ef-ground: #f6f5f2;
+  --ef-surface: #ffffff;
+  --ef-ink: #14161a;
+  --ef-muted: #6b6f76;
+  --ef-hairline: #d9d8d3;
+  --ef-control: #2b5ce6;
+  --ef-result: #d98a00;
+  --ef-risk: #d6402f;
+
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --ef-ground: #0b0d10;
+  --ef-surface: #12151a;
+  --ef-ink: #eceef1;
+  --ef-muted: #9aa1ab;
+  --ef-hairline: #232830;
+  --ef-control: #6f9bff;
+  --ef-result: #ffb84d;
+  --ef-risk: #ff6b5b;
+
+  color-scheme: dark;
+}
+
+:root {
+  /* Spacing scale (4px base) */
+  --ef-space-1: 4px;
+  --ef-space-2: 8px;
+  --ef-space-3: 12px;
+  --ef-space-4: 16px;
+  --ef-space-6: 24px;
+  --ef-space-8: 32px;
+  --ef-space-12: 48px;
+  --ef-space-18: 72px;
+  --ef-space-24: 96px;
+
+  /* Radius tokens by role */
+  --ef-radius-input: 6px;
+  --ef-radius-panel: 10px;
+  --ef-radius-canvas: 16px;
+  --ef-radius-handle: 9999px;
+
+  /* Typography */
+  --ef-font-sans:
+    "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui,
+    sans-serif;
+  --ef-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme {
+  --color-ground: var(--ef-ground);
+  --color-surface: var(--ef-surface);
+  --color-ink: var(--ef-ink);
+  --color-muted: var(--ef-muted);
+  --color-hairline: var(--ef-hairline);
+  --color-control: var(--ef-control);
+  --color-result: var(--ef-result);
+  --color-risk: var(--ef-risk);
+
+  --spacing-1: var(--ef-space-1);
+  --spacing-2: var(--ef-space-2);
+  --spacing-3: var(--ef-space-3);
+  --spacing-4: var(--ef-space-4);
+  --spacing-6: var(--ef-space-6);
+  --spacing-8: var(--ef-space-8);
+  --spacing-12: var(--ef-space-12);
+  --spacing-18: var(--ef-space-18);
+  --spacing-24: var(--ef-space-24);
+
+  --radius-input: var(--ef-radius-input);
+  --radius-panel: var(--ef-radius-panel);
+  --radius-canvas: var(--ef-radius-canvas);
+  --radius-handle: var(--ef-radius-handle);
+
+  --font-sans: var(--ef-font-sans);
+  --font-mono: var(--ef-font-mono);
+}
