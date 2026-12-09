@@ -16,6 +16,8 @@ cp .env.example .env
 
 ## Daily commands
 
+Branching model: `main` is stable, `dev` is where day-to-day work happens, and `feat/*` branches are for focused work.
+
 - `make web` (`pnpm dev`) — start the Vite web app at `http://localhost:5173`
 - `make api` — start the FastAPI service at `http://localhost:8000`
 - `make verify` — run Biome lint, TypeScript check, Vitest, Vite build, Ruff, and pytest

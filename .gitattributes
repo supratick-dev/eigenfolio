@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.sh text eol=lf
+.githooks/* text eol=lf
+
+pnpm-lock.yaml linguist-generated=true
+services/api/uv.lock linguist-generated=true
+src/contract/schema.json linguist-generated=true
+src/contract/scene-spec.generated.ts linguist-generated=true
