@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "setup/**"]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version-file: .python-version
+      - run: uv sync --directory services/api --frozen
+      - run: uv run --directory services/api ruff check .
+      - run: uv run --directory services/api pytest
+
+  schema-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version-file: .python-version
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --directory services/api --frozen
+      - run: pnpm schema
+      - name: Check for uncommitted schema drift
+        run: git diff --exit-code src/contract/
