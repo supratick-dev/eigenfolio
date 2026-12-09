@@ -14,3 +14,8 @@
 
 - **Decision:** Store all colour, spacing, and radius tokens in `src/styles/tokens.css` as CSS custom properties under `[data-theme="day"]` and `[data-theme="night"]`, exposed to Tailwind CSS v4 via `@theme`.
 - **Rationale:** Ensures zero runtime CSS-in-JS overhead, prevents theme flash via an inline pre-paint script in `index.html`, and guarantees semantic colour consistency (`control` blue, `result` amber, `risk` red).
+
+## 4. Branching & Auto-Checkpoint Workflow
+
+- **Decision:** Keep `main` stable and fast-forward-only from `dev`; run day-to-day work on `dev` or `feat/*` with `.githooks/` and `scripts/autocommit.mjs`.
+- **Rationale:** Produces a granular, secret-free Conventional Commit history while keeping `main` verified before promotion.
