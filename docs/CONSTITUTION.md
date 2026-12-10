@@ -29,18 +29,18 @@ You work as **both** of these at all times:
 
 ## 3. Test strategy
 
-| Layer                    | Tool                                          | What it proves                                              |
-| ------------------------ | --------------------------------------------- | ----------------------------------------------------------- |
-| Unit                     | Vitest                                        | Pure functions behave on normal, edge and degenerate inputs |
-| Property-based           | fast-check (TS), Hypothesis (Python)          | Mathematical identities hold for thousands of random inputs |
-| Cross-language parity    | NumPy fixtures consumed by Vitest             | The browser math agrees with the reference                  |
-| Contract                 | Pydantic to JSON Schema to TS, drift check    | Python and the browser agree on the scene spec              |
-| Component                | Vitest with Testing Library                   | Interactive components behave and expose correct semantics  |
-| End to end               | Playwright (Chromium, Firefox, WebKit)        | Real user flows work in a real browser with WebGL           |
-| Visual regression        | Playwright screenshots                        | Day, night, desktop and mobile do not drift unnoticed       |
-| Accessibility            | axe-core with Playwright, keyboard scripts    | No automated violations; full keyboard operation            |
-| Performance              | Lighthouse CI, size budgets, frame-time tests | Budgets hold                                                |
-| Evals (backend features) | Golden problem set                            | Model-driven features meet accuracy targets                 |
+| Layer | Tool | What it proves |
+|---|---|---|
+| Unit | Vitest | Pure functions behave on normal, edge and degenerate inputs |
+| Property-based | fast-check (TS), Hypothesis (Python) | Mathematical identities hold for thousands of random inputs |
+| Cross-language parity | NumPy fixtures consumed by Vitest | The browser math agrees with the reference |
+| Contract | Pydantic to JSON Schema to TS, drift check | Python and the browser agree on the scene spec |
+| Component | Vitest with Testing Library | Interactive components behave and expose correct semantics |
+| End to end | Playwright (Chromium, Firefox, WebKit) | Real user flows work in a real browser with WebGL |
+| Visual regression | Playwright screenshots | Day, night, desktop and mobile do not drift unnoticed |
+| Accessibility | axe-core with Playwright, keyboard scripts | No automated violations; full keyboard operation |
+| Performance | Lighthouse CI, size budgets, frame-time tests | Budgets hold |
+| Evals (backend features) | Golden problem set | Model-driven features meet accuracy targets |
 
 Coverage floors: `src/engine/**` and `services/**` at least 95 percent lines and branches; everything else at least 80 percent. A test that cannot fail is not a test.
 
@@ -65,14 +65,14 @@ Coverage floors: `src/engine/**` and `services/**` at least 95 percent lines and
 
 ## 6. Performance budgets
 
-| Metric                                   | Budget                                             |
-| ---------------------------------------- | -------------------------------------------------- |
-| Frame rate in a plate (mid-range laptop) | 60 fps; never below 30 fps on a mid-range phone    |
-| Math per frame (main thread)             | under 2 ms                                         |
-| Landing page LCP / CLS / INP             | under 2.5 s / under 0.1 / under 200 ms             |
-| Initial JavaScript (landing, gzipped)    | under 220 KB, excluding the lazily loaded 3D chunk |
-| 3D chunk (gzipped)                       | under 450 KB, loaded on demand                     |
-| WebGL contexts on the landing page       | exactly 1                                          |
+| Metric | Budget |
+|---|---|
+| Frame rate in a plate (mid-range laptop) | 60 fps; never below 30 fps on a mid-range phone |
+| Math per frame (main thread) | under 2 ms |
+| Landing page LCP / CLS / INP | under 2.5 s / under 0.1 / under 200 ms |
+| Initial JavaScript (landing, gzipped) | under 220 KB, excluding the lazily loaded 3D chunk |
+| 3D chunk (gzipped) | under 450 KB, loaded on demand |
+| WebGL contexts on the landing page | exactly 1 |
 
 Pause rendering when the tab is hidden or the canvas is off screen. Render on demand when nothing is animating. Cap the device pixel ratio and lower quality automatically if the frame rate drops.
 

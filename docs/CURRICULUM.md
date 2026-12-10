@@ -12,7 +12,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** see a vector as both an arrow and a list of numbers; read the dot product as alignment.
 **Prerequisites:** none.
-
 - **1.1 Arrows and lists.** Drag a 3D vector; coordinates and norm update. Finance: a vector of asset returns.
 - **1.2 The dot product as a shadow.** Drag two vectors; the projection shadow and the angle appear. a·b = |a||b|cos θ.
 - **1.3 Weights on a simplex.** Portfolio weights that sum to 1 form a triangle; portfolio return is w·r.
@@ -24,7 +23,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** a matrix is a function that moves space; its columns are where the basis vectors land.
 **Prerequisites:** 1.
-
 - **2.1 Where do the basis vectors land?** Drag the images of the basis vectors; the grid bends.
 - **2.2 Determinant is volume.** The unit cube becomes a parallelepiped; signed volume equals det A; a collapse to zero shows rank loss.
 - **2.3 Order matters.** Compose two transformations in both orders; AB differs from BA.
@@ -37,7 +35,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** find the directions a matrix only stretches, and read any matrix as rotate, stretch, rotate.
 **Prerequisites:** 1, 2.
-
 - **3.1 A matrix reshapes space.** The unit sphere becomes an ellipsoid; for a symmetric matrix the semi-axes are the eigenvalues along the eigenvectors. (This is also the landing demo.)
 - **3.2 Directions that do not turn.** Sweep a vector around the circle; watch the angle between v and Av; it hits zero at an eigenvector. Characteristic polynomial det(A − λI).
 - **3.3 Rotate, stretch, rotate.** SVD A = UΣVᵀ played as three stages; singular values are the semi-axes.
@@ -50,7 +47,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** a derivative is a local slope; the gradient points uphill; the chain rule is derivatives flowing through a graph.
 **Prerequisites:** 1.
-
 - **4.1 Slope under a microscope.** Secant lines become the tangent as h shrinks.
 - **4.2 The gradient points uphill.** A 3D surface with level curves; the gradient is perpendicular to the contour.
 - **4.3 The chain rule as a graph.** A small computation graph with derivatives flowing backward.
@@ -63,7 +59,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** distributions, expectation, variance, independence, Bayes, and why the bell curve appears.
 **Prerequisites:** 1.
-
 - **5.1 Sampling builds a shape.** Samples fall and build a histogram that converges to the density.
 - **5.2 The bell emerges.** Sums of non-normal variables approach a Gaussian (CLT).
 - **5.3 Bayes as areas.** A base-rate picture where areas resize as evidence changes.
@@ -76,7 +71,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** covariance as the shape of a cloud; portfolio risk as a quadratic form.
 **Prerequisites:** 3, 5.
-
 - **6.1 Spread and tilt.** Covariance matrix from a cloud; the ellipse's tilt is the correlation.
 - **6.2 The risk ellipsoid (exemplar).** Σ from volatilities and correlations; the set where wᵀΣw is constant is an ellipsoid; portfolio volatility and the minimum-variance portfolio.
 - **6.3 Diversification.** Two-asset frontier; portfolio risk falls below the weighted average of the risks when correlation is below 1.
@@ -88,7 +82,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** fitting a model is choosing the parameters that make the data least surprising.
 **Prerequisites:** 5, 6.
-
 - **7.1 Slide the bell over the data.** Maximum likelihood for a Gaussian; the likelihood surface updates.
 - **7.2 Least squares as springs.** Residuals as springs; the best line minimises total energy.
 - **7.3 Too simple, too wild.** Polynomial degree versus bias and variance.
@@ -101,7 +94,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** minimising a function by following its slope, and why the shape of the bowl matters.
 **Prerequisites:** 3, 4.
-
 - **8.1 Rolling downhill.** Gradient descent on a 3D surface.
 - **8.2 The learning rate.** Too small, just right, too large; on an elongated bowl (ellipsoid from chapter 3) descent zigzags because the condition number is large.
 - **8.3 Momentum and Adam.** Optimisers racing on the same surface.
@@ -114,7 +106,6 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 **Goal:** surprise, entropy and the loss functions of machine learning.
 **Prerequisites:** 5.
-
 - **9.1 Surprise and entropy.** Surprise is −log p; entropy is average surprise; certainty versus uncertainty bars.
 - **9.2 Cross-entropy and KL.** The gap between a true and a modelled distribution; why it is the classification loss.
 - **9.3 Kelly and log growth.** Betting fractions that maximise long-run growth.
@@ -126,13 +117,13 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 
 ## Engine additions by chapter (for planning)
 
-| Chapter | New engine needs                                                                       |
-| ------- | -------------------------------------------------------------------------------------- |
-| 1, 2    | Vector and matrix ops, determinant, inverse with condition check                       |
-| 3       | Symmetric eigen (Jacobi), SVD (one-sided Jacobi), PCA, eigenvector tracking            |
-| 4       | Numerical and symbolic differentiation, surfaces, tiny autodiff graph                  |
-| 5       | Seeded PRNG, distributions (pdf, cdf, sampling), histogram binning                     |
-| 6       | Covariance, correlation, quadratic forms, PSD validation, constrained minimum variance |
-| 7       | Least squares via QR, likelihood functions, polynomial features                        |
-| 8       | Optimisers (GD, momentum, Adam), line search, Lagrange conditions                      |
-| 9       | Safe logarithms (handle 0 log 0), entropy, KL, cross-entropy, Kelly                    |
+| Chapter | New engine needs |
+|---|---|
+| 1, 2 | Vector and matrix ops, determinant, inverse with condition check |
+| 3 | Symmetric eigen (Jacobi), SVD (one-sided Jacobi), PCA, eigenvector tracking |
+| 4 | Numerical and symbolic differentiation, surfaces, tiny autodiff graph |
+| 5 | Seeded PRNG, distributions (pdf, cdf, sampling), histogram binning |
+| 6 | Covariance, correlation, quadratic forms, PSD validation, constrained minimum variance |
+| 7 | Least squares via QR, likelihood functions, polynomial features |
+| 8 | Optimisers (GD, momentum, Adam), line search, Lagrange conditions |
+| 9 | Safe logarithms (handle 0 log 0), entropy, KL, cross-entropy, Kelly |
