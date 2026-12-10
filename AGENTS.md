@@ -2,6 +2,14 @@
 
 Interactive 3D visualiser that teaches the mathematics behind ML and data science through finance. Each lesson is a "plate": a live 3D scene where dragging a handle updates the equation and editing the equation updates the scene.
 
+## Read first
+
+Before starting any task, read these three documents in order:
+
+1. `docs/PRODUCT-DECISIONS.md` — locked product, design, and architecture decisions (`D-01`–`D-24`) and the design-token contract.
+2. `docs/CONSTITUTION.md` — engineering and mathematical standards, coverage/numerical/a11y/perf rules, claims registry, and the **phase protocol** (section 10: branch `phase/NN-name` from `dev`, plan & tests first, red, green, verify, professor's & engineer's review, `docs/phases/PHASE-NN.md`, gate & fast-forward promote).
+3. `docs/CURRICULUM.md` — the nine chapters in three groups and their plates, misconceptions, and predict seeds.
+
 ## Stack
 
 - **Web:** Vite, React 19, TypeScript, React Router, Three.js (`@react-three/fiber`, `@react-three/drei`), Tailwind CSS v4, zustand, zod, mathjs, KaTeX, Hanken Grotesk, IBM Plex Mono.
