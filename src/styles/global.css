@@ -19,4 +19,71 @@
     font-family: var(--ef-font-mono);
     font-variant-numeric: tabular-nums;
   }
+
+  .text-display {
+    font-size: var(--ef-text-display-size);
+    line-height: var(--ef-text-display-lh);
+    letter-spacing: var(--ef-text-display-ls);
+    font-weight: 600;
+  }
+
+  .text-h1 {
+    font-size: var(--ef-text-h1-size);
+    line-height: var(--ef-text-h1-lh);
+    letter-spacing: var(--ef-text-h1-ls);
+    font-weight: 600;
+  }
+
+  .text-h2 {
+    font-size: var(--ef-text-h2-size);
+    line-height: var(--ef-text-h2-lh);
+    font-weight: 600;
+  }
+
+  .text-h3 {
+    font-size: var(--ef-text-h3-size);
+    line-height: var(--ef-text-h3-lh);
+    font-weight: 500;
+  }
+
+  .text-body {
+    font-size: var(--ef-text-body-size);
+    line-height: var(--ef-text-body-lh);
+    font-weight: 400;
+  }
+
+  .text-small {
+    font-size: var(--ef-text-small-size);
+    line-height: var(--ef-text-small-lh);
+    font-weight: 400;
+  }
+
+  .text-equation {
+    font-family: var(--ef-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--ef-text-equation-size);
+    line-height: var(--ef-text-equation-lh);
+    font-weight: 400;
+  }
+
+  .text-micro {
+    font-size: var(--ef-text-micro-size);
+    line-height: var(--ef-text-micro-lh);
+    font-weight: 400;
+  }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--ef-control);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
 }

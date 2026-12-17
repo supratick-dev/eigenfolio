@@ -11,6 +11,7 @@
   --ef-result: #d98a00;
   --ef-risk: #d6402f;
 
+  --ef-shadow-predict: 0 8px 24px rgba(20, 22, 26, 0.08);
   color-scheme: light;
 }
 
@@ -24,6 +25,7 @@
   --ef-result: #ffb84d;
   --ef-risk: #ff6b5b;
 
+  --ef-shadow-predict: 0 0 0 1px var(--ef-hairline);
   color-scheme: dark;
 }
 
@@ -50,6 +52,38 @@
     "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui,
     sans-serif;
   --ef-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale (size / line-height) */
+  --ef-text-display-size: 56px;
+  --ef-text-display-lh: 60px;
+  --ef-text-display-ls: -0.01em;
+
+  --ef-text-h1-size: 40px;
+  --ef-text-h1-lh: 46px;
+  --ef-text-h1-ls: -0.005em;
+
+  --ef-text-h2-size: 28px;
+  --ef-text-h2-lh: 34px;
+
+  --ef-text-h3-size: 20px;
+  --ef-text-h3-lh: 26px;
+
+  --ef-text-body-size: 16px;
+  --ef-text-body-lh: 26px;
+
+  --ef-text-small-size: 14px;
+  --ef-text-small-lh: 20px;
+
+  --ef-text-equation-size: 15px;
+  --ef-text-equation-lh: 22px;
+
+  --ef-text-micro-size: 12px;
+  --ef-text-micro-lh: 16px;
+
+  /* Motion */
+  --ef-duration-fast: 120ms;
+  --ef-duration-base: 200ms;
+  --ef-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme {
