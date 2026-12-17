@@ -94,25 +94,28 @@ export function svd(a: readonly (readonly number[])[]): SvdResult {
     if (items[j].sigma > zeroTol) {
       finalU.push(items[j].u.map((x) => x / items[j].sigma));
     } else {
-      // Gram-Schmidt against existing finalU columns using standard basis candidates
-      let chosen: number[] | null = null;
+      // Re-orthogonalised Gram-Schmidt: pick the standard basis vector with largest residual norm
+      let bestCand: number[] | null = null;
+      let bestNormSq = -1;
       for (let basis = 0; basis < rows; basis++) {
         const cand = new Array<number>(rows).fill(0);
         cand[basis] = 1;
-        for (const prev of finalU) {
-          let d = 0;
-          for (let i = 0; i < rows; i++) d += cand[i] * prev[i];
-          for (let i = 0; i < rows; i++) cand[i] -= d * prev[i];
+        for (let pass = 0; pass < 2; pass++) {
+          for (const prev of finalU) {
+            let d = 0;
+            for (let i = 0; i < rows; i++) d += cand[i] * prev[i];
+            for (let i = 0; i < rows; i++) cand[i] -= d * prev[i];
+          }
         }
         let nSq = 0;
         for (let i = 0; i < rows; i++) nSq += cand[i] * cand[i];
-        if (nSq > 1e-10) {
+        if (nSq > bestNormSq) {
+          bestNormSq = nSq;
           const n = Math.sqrt(nSq);
-          chosen = cand.map((x) => x / n);
-          break;
+          bestCand = n > 0 ? cand.map((x) => x / n) : cand;
         }
       }
-      finalU.push(chosen ?? new Array<number>(rows).fill(0));
+      finalU.push(bestCand ?? new Array<number>(rows).fill(0));
     }
   }
 
