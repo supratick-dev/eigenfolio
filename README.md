@@ -2,6 +2,11 @@
 
 Interactive 3D visualiser that teaches the mathematics behind machine learning and data science through finance. Each lesson is a **plate**: a live 3D scene where dragging a handle updates the equation and editing the equation updates the scene.
 
+## Live Preview
+
+- **Web app (Vercel):** https://eigenfolio-83ox9w1co-supraticksaharoy45-1391s-projects.vercel.app
+- **Design system showcase (`/dev/system`):** https://eigenfolio-83ox9w1co-supraticksaharoy45-1391s-projects.vercel.app/dev/system
+
 ## Prerequisites
 
 - **Node.js 22+** (see `.nvmrc`) and **pnpm**
@@ -18,7 +23,7 @@ cp .env.example .env
 
 Branching model: `main` is stable, `dev` is where day-to-day work happens, and `feat/*` branches are for focused work.
 
-- `make web` (`pnpm dev`) — start the Vite web app at `http://localhost:5173`
+- `make web` (`pnpm dev`) — start the Vite web app (preview: https://eigenfolio-83ox9w1co-supraticksaharoy45-1391s-projects.vercel.app)
 - `make api` — start the FastAPI service at `http://localhost:8000`
 - `make verify` — run Biome lint, TypeScript check, Vitest, Vite build, Ruff, and pytest
 - `pnpm schema` — export `SceneSpec` JSON Schema from Python and regenerate TypeScript types

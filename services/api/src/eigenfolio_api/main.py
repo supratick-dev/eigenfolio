@@ -10,7 +10,10 @@ from eigenfolio_api.math_ref import assert_symmetric, eig_symmetric
 
 
 def _get_cors_origins() -> list[str]:
-    raw = os.getenv("CORS_ORIGINS", "http://localhost:5173")
+    raw = os.getenv(
+        "CORS_ORIGINS",
+        "https://eigenfolio-83ox9w1co-supraticksaharoy45-1391s-projects.vercel.app",
+    )
     return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
 
