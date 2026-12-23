@@ -92,6 +92,38 @@ export function classifyPath(filePath) {
 export function parseGitStatus(porcelainOutput) {
   const changes = [];
   let hasConflicts = false;
+  const isNul = porcelainOutput.includes("\0");
+
+  if (isNul) {
+    const entries = porcelainOutput.split("\0");
+    for (let i = 0; i < entries.length; i++) {
+      const rawLine = entries[i];
+      if (!rawLine || rawLine.length < 4) continue;
+      const x = rawLine[0];
+      const y = rawLine[1];
+      const code = `${x}${y}`;
+
+      if (x === "U" || y === "U" || code === "AA" || code === "DD") {
+        hasConflicts = true;
+        continue;
+      }
+
+      const filePath = rawLine.slice(3);
+      let status = "M";
+      if (code === "??" || x === "A" || y === "A") {
+        status = "A";
+      } else if (x === "D" || y === "D") {
+        status = "D";
+      } else if (x === "R" || y === "R" || x === "C" || y === "C") {
+        status = "R";
+        // In -z mode, rename/copy is followed by an extra NUL-terminated original path.
+        i += 1;
+      }
+
+      changes.push({ status, path: filePath });
+    }
+    return { changes, hasConflicts };
+  }
 
   for (const rawLine of porcelainOutput.split(/\r?\n/)) {
     if (!rawLine) continue;
