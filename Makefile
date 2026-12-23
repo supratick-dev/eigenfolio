@@ -3,6 +3,7 @@
 setup:
 	pnpm install
 	uv sync --directory services/api
+	git config core.hooksPath .githooks
 
 web:
 	pnpm dev
