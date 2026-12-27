@@ -1,5 +1,6 @@
 export { Button, type ButtonProps } from "./Button";
 export { Handle2D, type Handle2DProps, type Handle2DState } from "./Handle2D";
+export { Header } from "./Header";
 export { LegendChip, type LegendChipProps } from "./LegendChip";
 export { formatNumeric, Num, type NumProps } from "./Num";
 export {
