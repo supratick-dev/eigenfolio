@@ -1,6 +1,6 @@
 ---
-
-## description: Install web and Python dependencies for Eigenfolio
+description: Install web and Python dependencies for Eigenfolio
+---
 
 1. Install Node dependencies from the repository root:
    `pnpm install`

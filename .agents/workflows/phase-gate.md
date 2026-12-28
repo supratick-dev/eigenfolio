@@ -1,6 +1,6 @@
 ---
-
-## description: Run all phase gate checks, print a pass/fail table, and refuse to promote on any failure
+description: Run all phase gate checks, print a pass/fail table, and refuse to promote on any failure
+---
 
 1. Run each verification command and record its exit status:
    - `pnpm docs:check`

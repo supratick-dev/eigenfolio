@@ -1,6 +1,6 @@
 ---
-
-## description: Compare Figma design variables with src/styles/tokens.css and report differences
+description: Compare Figma design variables with src/styles/tokens.css and report differences
+---
 
 1. Use the Figma MCP `get_variable_defs` tool on the Eigenfolio design system file.
 2. Read `src/styles/tokens.css` and `docs/DESIGN-TOKENS.md`.

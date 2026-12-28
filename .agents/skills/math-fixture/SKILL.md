@@ -1,10 +1,9 @@
 ---
-
 name: math-fixture
 description: >-
-Add a new reference math case in Python (math_ref.py + gen_fixtures.py) and
-the matching TypeScript cross-check assertion in Vitest. Use when adding or
-verifying client-side numerical algorithms.
+  Add a new reference math case in Python (math_ref.py + gen_fixtures.py) and
+  the matching TypeScript cross-check assertion in Vitest. Use when adding or
+  verifying client-side numerical algorithms.
 ---
 
 # Math Fixture

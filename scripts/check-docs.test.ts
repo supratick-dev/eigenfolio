@@ -162,4 +162,31 @@ describe("check-docs", () => {
     expect(res.ok).toBe(false);
     expect(res.errors.join("\n")).toMatch(/D-99/);
   });
+
+  it("validates frontmatter in .agents markdown files", () => {
+    const agentsDir = path.resolve(import.meta.dirname, "..", ".agents");
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith(".md")) files.push(full);
+      }
+    };
+    walk(agentsDir);
+    expect(files.length).toBeGreaterThan(0);
+
+    for (const file of files) {
+      const content = fs.readFileSync(file, "utf8");
+      const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+      expect(match, `${file} missing valid YAML frontmatter`).not.toBeNull();
+      const body = match?.[1] ?? "";
+      expect(body, `${file} has blank leading line in frontmatter`).not.toMatch(
+        /^\s*\r?\n/,
+      );
+      expect(body, `${file} has markdown heading in frontmatter`).not.toMatch(
+        /^#/m,
+      );
+    }
+  });
 });

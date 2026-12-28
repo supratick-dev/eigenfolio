@@ -1,10 +1,9 @@
 ---
-
 name: add-plate
 description: >-
-Create a new Eigenfolio interactive plate end to end: scene spec, pure scene
-component, zustand store wiring, Vitest unit test, and Python math fixture
-if new client-side math is introduced. Use when adding a new lesson plate.
+  Create a new Eigenfolio interactive plate end to end: scene spec, pure scene
+  component, zustand store wiring, Vitest unit test, and Python math fixture
+  if new client-side math is introduced. Use when adding a new lesson plate.
 ---
 
 # Add Plate

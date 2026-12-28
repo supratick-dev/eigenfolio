@@ -1,6 +1,6 @@
 ---
-
-## description: Run lint, typecheck, tests, build, and schema drift check
+description: Run lint, typecheck, tests, build, and schema drift check
+---
 
 1. Run the full verification suite:
    `make verify`
