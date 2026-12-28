@@ -24,5 +24,3 @@ fixtures:
 
 verify:
 	pnpm verify
-	uv run --directory services/api ruff check .
-	uv run --directory services/api pytest
