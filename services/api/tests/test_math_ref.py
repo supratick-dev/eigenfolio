@@ -7,6 +7,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from eigenfolio_api.math_ref import (
+    EigenResult,
     covariance,
     determinant,
     eig_symmetric,
@@ -14,16 +15,27 @@ from eigenfolio_api.math_ref import (
     min_variance_weights,
     pca_ref,
     svd_ref,
+    track_eigen,
 )
 
 
 def test_eig_symmetric_2x2() -> None:
     res = eig_symmetric([[2.0, 1.0], [1.0, 2.0]])
-    assert res.values == pytest.approx([1.0, 3.0], abs=1e-12)
+    assert res.values == pytest.approx([3.0, 1.0], abs=1e-12)
     for val, vec in zip(res.values, res.vectors, strict=True):
         v = np.array(vec)
         assert np.linalg.norm(v) == pytest.approx(1.0, abs=1e-12)
         assert np.array([[2.0, 1.0], [1.0, 2.0]]) @ v == pytest.approx(val * v, abs=1e-12)
+        max_idx = int(np.argmax(np.abs(v)))
+        assert v[max_idx] > 0
+
+
+def test_track_eigen_preserves_order_and_sign() -> None:
+    prev = EigenResult(values=[3.0, 1.0], vectors=[[-1.0, 0.0], [0.0, -1.0]])
+    nxt = EigenResult(values=[3.1, 0.9], vectors=[[0.0, 1.0], [1.0, 0.0]])
+    tracked = track_eigen(prev, nxt)
+    assert tracked.values == [0.9, 3.1]
+    assert tracked.vectors == [[-1.0, 0.0], [0.0, -1.0]]
 
 
 def test_eig_symmetric_rejects_non_symmetric() -> None:

@@ -1,3 +1,6 @@
+import { symmetricEigen, trackEigen } from "./eigen";
+
+export { trackEigen };
 export type Matrix = number[][];
 export type Vector = number[];
 
@@ -137,136 +140,15 @@ export function determinant(a: Matrix): number {
   return det;
 }
 
-function eigSymmetric2x2(a: Matrix): EigenDecomposition {
-  const m00 = a[0][0];
-  const m01 = 0.5 * (a[0][1] + a[1][0]);
-  const m11 = a[1][1];
-
-  const trace = m00 + m11;
-  const diff = m00 - m11;
-  const disc = Math.hypot(diff, 2 * m01);
-  const lambda1 = 0.5 * (trace - disc);
-  const lambda2 = 0.5 * (trace + disc);
-
-  let v1: Vector;
-  let v2: Vector;
-
-  if (Math.abs(m01) < 1e-15) {
-    if (m00 <= m11) {
-      v1 = [1, 0];
-      v2 = [0, 1];
-    } else {
-      v1 = [0, 1];
-      v2 = [1, 0];
-    }
-  } else {
-    // Use the numerically larger component to avoid cancellation
-    if (m00 - lambda1 >= m11 - lambda1) {
-      const raw1 = [m01, lambda1 - m00];
-      const norm1 = Math.hypot(raw1[0], raw1[1]);
-      v1 = [raw1[0] / norm1, raw1[1] / norm1];
-    } else {
-      const raw1 = [lambda1 - m11, m01];
-      const norm1 = Math.hypot(raw1[0], raw1[1]);
-      v1 = [raw1[0] / norm1, raw1[1] / norm1];
-    }
-    v2 = [-v1[1], v1[0]];
-  }
-
-  return {
-    values: [lambda1, lambda2],
-    vectors: [v1, v2],
-  };
-}
-
-function eigSymmetricJacobi(a: Matrix, n: number): EigenDecomposition {
-  const m: Matrix = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (__, j) => 0.5 * (a[i][j] + a[j][i])),
-  );
-  const v: Matrix = Array.from({ length: n }, (_, i) =>
-    Array.from({ length: n }, (__, j) => (i === j ? 1 : 0)),
-  );
-
-  const maxIter = 50 * n * n;
-  for (let iter = 0; iter < maxIter; iter++) {
-    let p = 0;
-    let q = 1;
-    let maxOffDiag = 0;
-    for (let i = 0; i < n; i++) {
-      for (let j = i + 1; j < n; j++) {
-        const val = Math.abs(m[i][j]);
-        if (val > maxOffDiag) {
-          maxOffDiag = val;
-          p = i;
-          q = j;
-        }
-      }
-    }
-    if (maxOffDiag < 1e-14) {
-      break;
-    }
-
-    const app = m[p][p];
-    const aqq = m[q][q];
-    const apq = m[p][q];
-    const tau = (aqq - app) / (2 * apq);
-    const t =
-      tau >= 0
-        ? 1 / (tau + Math.sqrt(1 + tau * tau))
-        : -1 / (-tau + Math.sqrt(1 + tau * tau));
-    const c = 1 / Math.sqrt(1 + t * t);
-    const s = t * c;
-
-    m[p][p] = app - t * apq;
-    m[q][q] = aqq + t * apq;
-    m[p][q] = 0;
-    m[q][p] = 0;
-
-    for (let r = 0; r < n; r++) {
-      if (r !== p && r !== q) {
-        const mrp = m[r][p];
-        const mrq = m[r][q];
-        m[r][p] = c * mrp - s * mrq;
-        m[p][r] = m[r][p];
-        m[r][q] = s * mrp + c * mrq;
-        m[q][r] = m[r][q];
-      }
-    }
-
-    for (let r = 0; r < n; r++) {
-      const vrp = v[r][p];
-      const vrq = v[r][q];
-      v[r][p] = c * vrp - s * vrq;
-      v[r][q] = s * vrp + c * vrq;
-    }
-  }
-
-  const pairs = Array.from({ length: n }, (_, i) => ({
-    value: m[i][i],
-    vector: v.map((row) => row[i]),
-  })).sort((x, y) => x.value - y.value);
-
-  return {
-    values: pairs.map((item) => item.value),
-    vectors: pairs.map((item) => item.vector),
-  };
-}
-
 /**
- * Computes eigenvalues (ascending) and unit eigenvectors for a symmetric 2x2 or 3x3 matrix.
+ * Computes eigenvalues (descending) and sign-normalised unit eigenvectors
+ * for a symmetric 2x2 or 3x3 matrix.
  */
 export function eigSymmetric(
   a: Matrix,
   tolerance = SYMMETRY_EPS,
 ): EigenDecomposition {
-  const n = assertSquareSymmetric(a, tolerance);
-  if (n !== 2 && n !== 3) {
-    throw new Error(
-      `eigSymmetric supports 2x2 and 3x3 matrices, got ${n}x${n}`,
-    );
-  }
-  if (n === 2) {
-    return eigSymmetric2x2(a);
-  }
-  return eigSymmetricJacobi(a, 3);
+  assertSquareSymmetric(a, tolerance);
+  const { values, vectors } = symmetricEigen(a, tolerance);
+  return { values, vectors };
 }

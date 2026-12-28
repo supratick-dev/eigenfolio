@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { determinant, eigSymmetric, matmul, transpose } from "./linalg";
+import {
+  determinant,
+  eigSymmetric,
+  matmul,
+  trackEigen,
+  transpose,
+} from "./linalg";
 
 describe("linalg", () => {
   it("transposes rectangular matrices", () => {
@@ -52,8 +58,8 @@ describe("linalg", () => {
       [1, 2],
     ];
     const { values, vectors } = eigSymmetric(a);
-    expect(values[0]).toBeCloseTo(1, 12);
-    expect(values[1]).toBeCloseTo(3, 12);
+    expect(values[0]).toBeCloseTo(3, 12);
+    expect(values[1]).toBeCloseTo(1, 12);
 
     for (let i = 0; i < 2; i++) {
       const v = vectors[i];
@@ -70,9 +76,9 @@ describe("linalg", () => {
       [0, 1, 3],
     ];
     const { values, vectors } = eigSymmetric(a);
-    expect(values[0]).toBeCloseTo(2, 10);
+    expect(values[0]).toBeCloseTo(4, 10);
     expect(values[1]).toBeCloseTo(2, 10);
-    expect(values[2]).toBeCloseTo(4, 10);
+    expect(values[2]).toBeCloseTo(2, 10);
 
     for (let i = 0; i < 3; i++) {
       const v = vectors[i];
@@ -107,5 +113,43 @@ describe("linalg", () => {
         [0, 1],
       ]),
     ).toThrow(/finite/i);
+  });
+
+  it("fixes eigenvector sign (largest-magnitude component positive) and tracks frames", () => {
+    const res = eigSymmetric([
+      [2, -1, 0],
+      [-1, 2, -1],
+      [0, -1, 2],
+    ]);
+    for (const v of res.vectors) {
+      let maxIdx = 0;
+      for (let i = 1; i < v.length; i++) {
+        if (Math.abs(v[i]) > Math.abs(v[maxIdx])) maxIdx = i;
+      }
+      expect(v[maxIdx]).toBeGreaterThan(0);
+    }
+
+    const prev = {
+      values: [3, 1],
+      vectors: [
+        [-1, 0],
+        [0, -1],
+      ],
+      degenerate: false,
+    };
+    const next = {
+      values: [3.1, 0.9],
+      vectors: [
+        [0, 1],
+        [1, 0],
+      ],
+      degenerate: false,
+    };
+    const tracked = trackEigen(prev, next);
+    expect(tracked.values).toEqual([0.9, 3.1]);
+    expect(tracked.vectors[0][0]).toBeCloseTo(-1, 12);
+    expect(tracked.vectors[0][1]).toBeCloseTo(0, 12);
+    expect(tracked.vectors[1][0]).toBeCloseTo(0, 12);
+    expect(tracked.vectors[1][1]).toBeCloseTo(-1, 12);
   });
 });

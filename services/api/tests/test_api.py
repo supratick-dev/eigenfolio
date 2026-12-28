@@ -16,8 +16,8 @@ def test_eig_endpoint_success() -> None:
     assert response.status_code == 200
     data = response.json()
     assert len(data["values"]) == 2
-    assert abs(data["values"][0] - 1.0) < 1e-10
-    assert abs(data["values"][1] - 3.0) < 1e-10
+    assert abs(data["values"][0] - 3.0) < 1e-10
+    assert abs(data["values"][1] - 1.0) < 1e-10
     assert len(data["vectors"]) == 2
 
 
