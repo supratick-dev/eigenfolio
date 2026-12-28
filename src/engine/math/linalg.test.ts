@@ -93,4 +93,19 @@ describe("linalg", () => {
       ]),
     ).toThrow(/symmetric/i);
   });
+
+  it("rejects non-finite (NaN/Infinity) matrices", () => {
+    expect(() =>
+      eigSymmetric([
+        [Number.NaN, 0],
+        [0, 1],
+      ]),
+    ).toThrow(/finite/i);
+    expect(() =>
+      eigSymmetric([
+        [Number.POSITIVE_INFINITY, 0],
+        [0, 1],
+      ]),
+    ).toThrow(/finite/i);
+  });
 });

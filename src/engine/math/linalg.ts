@@ -22,9 +22,14 @@ function assertNonEmptyMatrix(
   if (cols === 0) {
     throw new Error(`${name} must have at least one column`);
   }
-  for (let i = 1; i < rows; i++) {
+  for (let i = 0; i < rows; i++) {
     if (a[i].length !== cols) {
       throw new Error(`${name} has ragged rows`);
+    }
+    for (let j = 0; j < cols; j++) {
+      if (!Number.isFinite(a[i][j])) {
+        throw new Error(`${name} must contain only finite numbers`);
+      }
     }
   }
   return { rows, cols };
