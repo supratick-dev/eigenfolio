@@ -1,9 +1,14 @@
 """FastAPI application for Eigenfolio."""
 
+import math
 import os
+from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
 from eigenfolio_api.math_ref import assert_symmetric, eig_symmetric
@@ -18,6 +23,28 @@ def _get_cors_origins() -> list[str]:
 
 
 app = FastAPI(title="Eigenfolio API", version="0.1.0")
+
+
+def _sanitize_json(value: Any) -> Any:
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    if isinstance(value, list):
+        return [_sanitize_json(item) for item in value]
+    if isinstance(value, tuple):
+        return [_sanitize_json(item) for item in value]
+    if isinstance(value, dict):
+        return {k: _sanitize_json(v) for k, v in value.items()}
+    return value
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(
+    _request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=422,
+        content={"detail": jsonable_encoder(_sanitize_json(exc.errors()))},
+    )
 
 app.add_middleware(
     CORSMiddleware,

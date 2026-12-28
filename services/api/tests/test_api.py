@@ -30,3 +30,17 @@ def test_eig_endpoint_rejects_non_symmetric() -> None:
     response = client.post("/v1/math/eig", json={"matrix": [[1, 2], [0, 1]]})
     assert response.status_code == 422
     assert "symmetric" in response.text.lower()
+
+
+def test_eig_endpoint_rejects_nan_and_infinity() -> None:
+    for raw in (
+        '{"matrix": [[NaN, 0], [0, 1]]}',
+        '{"matrix": [[Infinity, 0], [0, 1]]}',
+        '{"matrix": [[1e309, 0], [0, 1]]}',
+    ):
+        response = client.post(
+            "/v1/math/eig",
+            content=raw,
+            headers={"Content-Type": "application/json"},
+        )
+        assert response.status_code == 422
