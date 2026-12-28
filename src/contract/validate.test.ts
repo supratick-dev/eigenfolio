@@ -54,4 +54,15 @@ describe("SceneSpec runtime validation", () => {
     const result = safeParseSceneSpec(invalid);
     expect(result.success).toBe(false);
   });
+
+  it("rejects a scene object with no type", () => {
+    const missingType = {
+      version: "1.0",
+      title: "Missing Type",
+      objects: [{ id: "vec-1", coordinates: [1, 0, 0] }],
+    };
+
+    const result = safeParseSceneSpec(missingType);
+    expect(result.success).toBe(false);
+  });
 });

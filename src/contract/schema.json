@@ -84,12 +84,11 @@
         },
         "type": {
           "const": "ellipsoid",
-          "default": "ellipsoid",
           "title": "Type",
           "type": "string"
         }
       },
-      "required": ["id", "covariance"],
+      "required": ["id", "type", "covariance"],
       "title": "EllipsoidObject",
       "type": "object"
     },
@@ -130,12 +129,11 @@
         },
         "type": {
           "const": "matrix_transform",
-          "default": "matrix_transform",
           "title": "Type",
           "type": "string"
         }
       },
-      "required": ["id", "matrix"],
+      "required": ["id", "type", "matrix"],
       "title": "MatrixTransformObject",
       "type": "object"
     },
@@ -186,12 +184,11 @@
         },
         "type": {
           "const": "point_cloud",
-          "default": "point_cloud",
           "title": "Type",
           "type": "string"
         }
       },
-      "required": ["id", "points"],
+      "required": ["id", "type", "points"],
       "title": "PointCloudObject",
       "type": "object"
     },
@@ -228,7 +225,6 @@
         },
         "type": {
           "const": "slider",
-          "default": "slider",
           "title": "Type",
           "type": "string"
         },
@@ -237,7 +233,7 @@
           "type": "number"
         }
       },
-      "required": ["id", "label", "min", "max", "value"],
+      "required": ["id", "type", "label", "min", "max", "value"],
       "title": "SliderObject",
       "type": "object"
     },
@@ -272,12 +268,11 @@
         },
         "type": {
           "const": "surface",
-          "default": "surface",
           "title": "Type",
           "type": "string"
         }
       },
-      "required": ["id", "expression"],
+      "required": ["id", "type", "expression"],
       "title": "SurfaceObject",
       "type": "object"
     },
@@ -325,12 +320,11 @@
         },
         "type": {
           "const": "vector",
-          "default": "vector",
           "title": "Type",
           "type": "string"
         }
       },
-      "required": ["id", "coordinates"],
+      "required": ["id", "type", "coordinates"],
       "title": "VectorObject",
       "type": "object"
     }

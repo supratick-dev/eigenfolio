@@ -9,7 +9,7 @@ SemanticRole = Literal["control", "result", "risk", "neutral"]
 
 class VectorObject(BaseModel):
     id: str = Field(..., min_length=1)
-    type: Literal["vector"] = "vector"
+    type: Literal["vector"]
     label: str | None = None
     role: SemanticRole = "control"
     coordinates: tuple[float, float, float]
@@ -17,7 +17,7 @@ class VectorObject(BaseModel):
 
 class MatrixTransformObject(BaseModel):
     id: str = Field(..., min_length=1)
-    type: Literal["matrix_transform"] = "matrix_transform"
+    type: Literal["matrix_transform"]
     label: str | None = None
     role: SemanticRole = "result"
     matrix: list[list[float]]
@@ -25,7 +25,7 @@ class MatrixTransformObject(BaseModel):
 
 class SurfaceObject(BaseModel):
     id: str = Field(..., min_length=1)
-    type: Literal["surface"] = "surface"
+    type: Literal["surface"]
     label: str | None = None
     role: SemanticRole = "result"
     expression: str
@@ -33,7 +33,7 @@ class SurfaceObject(BaseModel):
 
 class PointCloudObject(BaseModel):
     id: str = Field(..., min_length=1)
-    type: Literal["point_cloud"] = "point_cloud"
+    type: Literal["point_cloud"]
     label: str | None = None
     role: SemanticRole = "neutral"
     points: list[tuple[float, float, float]]
@@ -41,7 +41,7 @@ class PointCloudObject(BaseModel):
 
 class EllipsoidObject(BaseModel):
     id: str = Field(..., min_length=1)
-    type: Literal["ellipsoid"] = "ellipsoid"
+    type: Literal["ellipsoid"]
     label: str | None = None
     role: SemanticRole = "risk"
     center: tuple[float, float, float] = (0.0, 0.0, 0.0)
@@ -50,7 +50,7 @@ class EllipsoidObject(BaseModel):
 
 class SliderObject(BaseModel):
     id: str = Field(..., min_length=1)
-    type: Literal["slider"] = "slider"
+    type: Literal["slider"]
     label: str
     role: SemanticRole = "control"
     min: float
