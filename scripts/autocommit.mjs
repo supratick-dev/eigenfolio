@@ -86,6 +86,7 @@ function isTreeQuiet(changes, quietMs) {
     const abs = path.resolve(ROOT, c.path);
     if (!fs.existsSync(abs)) continue;
     const stat = fs.statSync(abs);
+    if (stat.isDirectory()) continue;
     if (stat.mtimeMs > cutoff) {
       return false;
     }
@@ -101,6 +102,7 @@ function scanWorkingTreeSecrets(changes) {
     const abs = path.resolve(ROOT, c.path);
     if (c.status !== "D" && fs.existsSync(abs)) {
       const stat = fs.statSync(abs);
+      if (stat.isDirectory()) continue;
       if (stat.size > MAX_FILE_BYTES) {
         return { ok: false, file: c.path, reason: "File exceeds 5 MB limit" };
       }
@@ -235,9 +237,13 @@ async function run() {
       return;
     }
 
-    const porcelain = execFileSync("git", ["status", "--porcelain=v1"], {
-      encoding: "utf8",
-    });
+    const porcelain = execFileSync(
+      "git",
+      ["status", "--porcelain=v1", "-z", "--untracked-files=all"],
+      {
+        encoding: "utf8",
+      },
+    );
     const { changes, hasConflicts } = parseGitStatus(porcelain);
     if (hasConflicts) {
       log("WARN", "Skipping: unresolved merge conflicts detected.");

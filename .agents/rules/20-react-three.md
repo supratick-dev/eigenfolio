@@ -1,5 +1,4 @@
 ---
-
 trigger: glob
 globs: "src/scenes/**, src/plates/**"
 description: "Guidelines for React Three Fiber scenes and interactive plates."

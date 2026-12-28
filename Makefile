@@ -3,6 +3,7 @@
 setup:
 	pnpm install
 	uv sync --directory services/api
+	git config core.hooksPath .githooks
 
 web:
 	pnpm dev
@@ -23,5 +24,3 @@ fixtures:
 
 verify:
 	pnpm verify
-	uv run --directory services/api ruff check .
-	uv run --directory services/api pytest

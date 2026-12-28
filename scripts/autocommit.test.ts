@@ -68,6 +68,18 @@ describe("autocommit safety checks", () => {
     expect(parsed.hasConflicts).toBe(true);
   });
 
+  it("parses NUL-separated -z output including files in new folders and renames", () => {
+    const nulOut =
+      "?? src/newdir/file a.ts\0R  src/new name.ts\0src/old name.ts\0 M src/app.ts\0";
+    const parsed = parseGitStatus(nulOut);
+    expect(parsed.hasConflicts).toBe(false);
+    expect(parsed.changes).toEqual([
+      { status: "A", path: "src/newdir/file a.ts" },
+      { status: "R", path: "src/new name.ts" },
+      { status: "M", path: "src/app.ts" },
+    ]);
+  });
+
   it("blocks secrets and .env files while allowing .env.example", () => {
     const fakeKey = ["ANTHROPIC", "_API_KEY=sk-ant-", "test12345"].join("");
     const bad = scanDiffForSecrets(`+++ b/.env\n+${fakeKey}\n`, [".env"]);

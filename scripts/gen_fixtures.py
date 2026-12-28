@@ -31,6 +31,11 @@ TEST_MATRICES: list[dict[str, object]] = [
 ]
 
 
+def _clean_float(x: float) -> float:
+    rounded = round(float(x), 12)
+    return 0.0 if rounded == 0.0 else rounded
+
+
 def main() -> None:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     cases = []
@@ -42,9 +47,11 @@ def main() -> None:
             {
                 "name": entry["name"],
                 "matrix": matrix,
-                "determinant": det,
-                "eigenvalues": eig.values,
-                "eigenvectors": eig.vectors,
+                "determinant": _clean_float(det),
+                "eigenvalues": [_clean_float(v) for v in eig.values],
+                "eigenvectors": [
+                    [_clean_float(x) for x in vec] for vec in eig.vectors
+                ],
             }
         )
     payload = {"tolerance": 1e-10, "cases": cases}

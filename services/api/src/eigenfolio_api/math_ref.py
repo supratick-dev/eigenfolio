@@ -42,13 +42,39 @@ def assert_symmetric(matrix: ArrayLike, atol: float = SYMMETRY_ATOL) -> np.ndarr
 
 
 def eig_symmetric(matrix: ArrayLike, atol: float = SYMMETRY_ATOL) -> EigenResult:
-    """Compute eigenvalues (ascending) and unit eigenvectors of a symmetric matrix."""
-    sym = assert_symmetric(matrix, atol=atol)
-    vals, vecs = np.linalg.eigh(sym)
-    return EigenResult(
-        values=[float(v) for v in vals],
-        vectors=[[float(x) for x in vecs[:, i]] for i in range(vecs.shape[1])],
-    )
+    """Compute eigenvalues (descending) and sign-normalised unit eigenvectors."""
+    return eig_symmetric_desc(matrix, atol=atol)
+
+
+def track_eigen(previous: EigenResult, nxt: EigenResult) -> EigenResult:
+    """Match next eigenpairs to previous by maximum absolute dot product."""
+    n = len(previous.vectors)
+    if len(nxt.vectors) != n:
+        raise ValueError("track_eigen requires matching dimensions")
+    used = [False] * n
+    out_values = [0.0] * n
+    out_vectors: list[list[float]] = [[] for _ in range(n)]
+
+    for i in range(n):
+        prev_v = np.asarray(previous.vectors[i], dtype=np.float64)
+        best_j = -1
+        best_abs = -1.0
+        best_dot = 0.0
+        for j in range(n):
+            if used[j]:
+                continue
+            d = float(np.dot(prev_v, np.asarray(nxt.vectors[j], dtype=np.float64)))
+            ad = abs(d)
+            if ad > best_abs:
+                best_abs = ad
+                best_j = j
+                best_dot = d
+        used[best_j] = True
+        out_values[i] = nxt.values[best_j]
+        vec = nxt.vectors[best_j]
+        out_vectors[i] = [-x for x in vec] if best_dot < 0 else list(vec)
+
+    return EigenResult(values=out_values, vectors=out_vectors, degenerate=nxt.degenerate)
 
 
 def eig_symmetric_desc(matrix: ArrayLike, atol: float = SYMMETRY_ATOL) -> EigenResult:

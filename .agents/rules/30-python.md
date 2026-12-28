@@ -1,5 +1,4 @@
 ---
-
 trigger: glob
 globs: "services/**/*.py"
 description: "Coding standards for the Python FastAPI and math reference service."

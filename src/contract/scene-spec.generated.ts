@@ -82,7 +82,7 @@ export interface VectorObject {
   id: Id1;
   label?: Label;
   role?: Role;
-  type?: Type;
+  type: Type;
   [k: string]: unknown;
 }
 export interface MatrixTransformObject {
@@ -90,7 +90,7 @@ export interface MatrixTransformObject {
   label?: Label1;
   matrix: Matrix;
   role?: Role1;
-  type?: Type1;
+  type: Type1;
   [k: string]: unknown;
 }
 export interface SurfaceObject {
@@ -98,7 +98,7 @@ export interface SurfaceObject {
   id: Id3;
   label?: Label2;
   role?: Role2;
-  type?: Type2;
+  type: Type2;
   [k: string]: unknown;
 }
 export interface PointCloudObject {
@@ -106,7 +106,7 @@ export interface PointCloudObject {
   label?: Label3;
   points: Points;
   role?: Role3;
-  type?: Type3;
+  type: Type3;
   [k: string]: unknown;
 }
 export interface EllipsoidObject {
@@ -115,7 +115,7 @@ export interface EllipsoidObject {
   id: Id5;
   label?: Label4;
   role?: Role4;
-  type?: Type4;
+  type: Type4;
   [k: string]: unknown;
 }
 export interface SliderObject {
@@ -125,7 +125,7 @@ export interface SliderObject {
   min: Min;
   role?: Role5;
   step?: Step;
-  type?: Type5;
+  type: Type5;
   value: Value;
   [k: string]: unknown;
 }

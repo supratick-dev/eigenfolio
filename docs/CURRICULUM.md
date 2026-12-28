@@ -64,7 +64,7 @@ Plate counts are indicative. A prediction listed here is a seed: write the final
 - **5.3 Bayes as areas.** A base-rate picture where areas resize as evidence changes.
 - **5.4 Two variables together.** A joint Gaussian cloud with its marginals and a correlation slider.
 
-**Misconceptions:** base-rate neglect; "independent" and "uncorrelated" are the same (they are not, except for jointly Gaussian variables); the CLT needs finite variance.
+**Misconceptions:** base-rate neglect; "independent" and "uncorrelated" are the same (they are not, except for jointly Gaussian variables); the CLT applies to every distribution (it requires finite variance, e.g. Cauchy or heavy-tailed returns fail).
 **Predict seed:** "A test is 95 percent accurate and the condition affects 1 percent of people. A positive result means roughly what chance of having it?" Answer: about 16 percent (using 95 percent sensitivity and specificity).
 
 ## 6. Covariance and risk (3 plates)

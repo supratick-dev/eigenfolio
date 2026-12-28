@@ -54,4 +54,82 @@ describe("SceneSpec runtime validation", () => {
     const result = safeParseSceneSpec(invalid);
     expect(result.success).toBe(false);
   });
+
+  it("rejects a scene object with no type", () => {
+    const missingType = {
+      version: "1.0",
+      title: "Missing Type",
+      objects: [{ id: "vec-1", coordinates: [1, 0, 0] }],
+    };
+
+    const result = safeParseSceneSpec(missingType);
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects ragged matrices, slider min > max, and references to missing ids", () => {
+    const raggedMatrix = {
+      version: "1.0",
+      title: "Ragged",
+      objects: [
+        {
+          id: "mat-1",
+          type: "matrix_transform",
+          matrix: [
+            [1, 0],
+            [0, 1, 2],
+          ],
+        },
+      ],
+    };
+    expect(safeParseSceneSpec(raggedMatrix).success).toBe(false);
+
+    const raggedCov = {
+      version: "1.0",
+      title: "Ragged Cov",
+      objects: [
+        {
+          id: "ell-1",
+          type: "ellipsoid",
+          covariance: [[1, 0], [0]],
+        },
+      ],
+    };
+    expect(safeParseSceneSpec(raggedCov).success).toBe(false);
+
+    const badSlider = {
+      version: "1.0",
+      title: "Bad Slider",
+      objects: [
+        {
+          id: "sl-1",
+          type: "slider",
+          label: "Weight",
+          min: 2,
+          max: 1,
+          value: 1.5,
+        },
+      ],
+    };
+    expect(safeParseSceneSpec(badSlider).success).toBe(false);
+
+    const missingRef = {
+      version: "1.0",
+      title: "Missing Ref",
+      beats: [
+        {
+          id: "b-1",
+          title: "Beat 1",
+          visible_object_ids: ["does-not-exist"],
+        },
+      ],
+      objects: [
+        {
+          id: "vec-1",
+          type: "vector",
+          coordinates: [1, 0, 0],
+        },
+      ],
+    };
+    expect(safeParseSceneSpec(missingRef).success).toBe(false);
+  });
 });

@@ -1,5 +1,4 @@
 ---
-
 trigger: glob
 globs: "src/**/*.{ts,tsx,css}"
 description: "Design token and Daylight Instrument typography/colour rules for web source files."

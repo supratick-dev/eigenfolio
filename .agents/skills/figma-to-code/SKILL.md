@@ -1,11 +1,11 @@
 ---
-
 name: figma-to-code
 description: >-
-Implement a Figma frame in React and Tailwind CSS v4 using the Figma MCP
-(get_design_context, get_variable_defs, get_screenshot) and Eigenfolio's
-existing design tokens, never hard-coded values. Use when translating Figma
-designs into components.
+  Implement a Figma frame in React and Tailwind CSS v4 using the Figma MCP
+  (get_design_context, get_variable_defs, get_screenshot) and Eigenfolio's
+  existing design tokens, never hard-coded values. Use when translating Figma
+  designs into components.
+---
 ---
 
 # Figma to Code
